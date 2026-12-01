@@ -24,6 +24,11 @@ public class Guest {
         this.notes = notes;
     }
 
+    @Override
+    public String toString(){
+        return guestIdentifier + " - " + name;
+    }
+
     //getters
     public int getGuestIdentifier() { return guestIdentifier; }
     public String getName() { return name; }

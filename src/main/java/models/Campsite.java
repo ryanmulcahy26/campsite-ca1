@@ -54,6 +54,11 @@ public class Campsite {
         return false;
     }
 
+    @Override
+    public String toString(){
+        return name;
+    }
+
     // getters
     public String getName() { return name; }
     public String getAddress() { return address; }

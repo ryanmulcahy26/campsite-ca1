@@ -33,6 +33,11 @@ public class CampingArea {
         return true;
     }
 
+    @Override
+    public String toString(){
+        return areaidentifier;
+    }
+
     // getters
     public String getAreaidentifier() { return areaidentifier; }
     public String getDescription() { return description; }

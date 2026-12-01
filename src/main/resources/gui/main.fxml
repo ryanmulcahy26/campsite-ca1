@@ -21,10 +21,193 @@
                     <TextField fx:id="contactField"/>
                     <Label text="Stars"/>
                     <ComboBox fx:id="starsBox"/>
-                    <CheckBox fx:id="restaurant" text="Restaurant"/>
-                    <CheckBox fx:id="pool" text="Swimming pool"/>
+                    <Label text="Facilities (add after creating the campsite)"/>
+                    <TextField fx:id="facilityField" promptText="e.g. Restaurant, Gym, Laundry"/>
+                    <Button text="Add facility" onAction="#onAddFacility"/>
+                    <Label fx:id="facilityListLabel" wrapText="true"/>
                     <Button text="Add campsite" onAction="#onAddCampsite"/>
                     <Label fx:id="statusLabel"/>
+                </VBox>
+            </content>
+        </Tab>
+        <Tab text="Add area / plot" onSelectionChanged="#onAreaPlotTabSelected">
+            <content>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="8">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+
+                            <Label text="Campsite"/>
+                            <ComboBox fx:id="campsiteBox" prefWidth="300" onAction="#onCampsiteSelected"/>
+
+                            <Label text="ADD AREA" style="-fx-font-weight: bold;"/>
+                            <Label text="Area identifier (unique for each site)"/>
+                            <TextField fx:id="areaIdField"/>
+                            <Label text="Description"/>
+                            <TextField fx:id="areaDescField"/>
+                            <Button text="Add area" onAction="#onAddArea"/>
+                            <Label fx:id="areaStatusLabel"/>
+
+                            <Separator/>
+
+                            <Label text="ADD PLOT" style="-fx-font-weight: bold;"/>
+                            <Label text="Area"/>
+                            <ComboBox fx:id="areaBox" prefWidth="300"/>
+                            <Label text="Plot identifier"/>
+                            <TextField fx:id="plotIdField"/>
+                            <Label text="Type"/>
+                            <ComboBox fx:id="typeBox" prefWidth="300"/>
+                            <CheckBox fx:id="powerCheck" text="Has power"/>
+                            <Label text="Bedrooms (static places only)"/>
+                            <TextField fx:id="bedroomsField"/>
+                            <Label text="Beds (static only)"/>
+                            <TextField fx:id="bedsField"/>
+                            <Label text="Size (m squared)"/>
+                            <TextField fx:id="sizeField"/>
+                            <Label text="Cost per night (In Euros)"/>
+                            <TextField fx:id="costField"/>
+                            <Label text="Photo URL"/>
+                            <TextField fx:id="photoField"/>
+                            <CheckBox fx:id="airconCheck" text="Air conditioning"/>
+                            <Button text="Add plot" onAction="#onAddPlot"/>
+                            <Label fx:id="plotStatusLabel"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </content>
+        </Tab>
+        <Tab text="Add guest">
+            <content>
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    <Label text="Name"/>
+                    <TextField fx:id="guestNameField"/>
+                    <Label text="Date of birth"/>
+                    <DatePicker fx:id="guestDobPicker"/>
+                    <Label text="Address"/>
+                    <TextField fx:id="guestAddressField"/>
+                    <Label text="Phone"/>
+                    <TextField fx:id="guestPhoneField"/>
+                    <Label text="Email"/>
+                    <TextField fx:id="guestEmailField"/>
+                    <Label text="Notes (e.g. access needs, dietary needs)"/>
+                    <TextField fx:id="guestNotesField"/>
+                    <Button text="Add guest" onAction="#onAddGuest"/>
+                    <Label fx:id="guestStatusLabel"/>
+                </VBox>
+            </content>
+        </Tab>
+        <Tab text="Booking" onSelectionChanged="#onBookingTabSelected">
+            <content>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="8">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+
+                            <Label text="MAKE A BOOKING" style="-fx-font-weight: bold;"/>
+                            <Label text="Guest"/>
+                            <ComboBox fx:id="bookGuestBox" prefWidth="300" onAction="#onBookGuestSelected"/>
+                            <Label text="Campsite"/>
+                            <ComboBox fx:id="bookCampsiteBox" prefWidth="300" onAction="#onBookCampsiteSelected"/>
+                            <Label text="Camping area"/>
+                            <ComboBox fx:id="bookAreaBox" prefWidth="300"/>
+                            <Label text="Check-in"/>
+                            <DatePicker fx:id="bookStartPicker"/>
+                            <Label text="Check-out"/>
+                            <DatePicker fx:id="bookEndPicker"/>
+                            <Label text="Plot type"/>
+                            <ComboBox fx:id="bookTypeBox" prefWidth="300"/>
+                            <Label text="Number of guests"/>
+                            <TextField fx:id="bookGuestsField"/>
+                            <CheckBox fx:id="bookPowerCheck" text="Needs power"/>
+                            <Label text="Minimum size (square metres)"/>
+                            <TextField fx:id="bookSizeField" text="0"/>
+                            <Label text="Minimum bedrooms (static only)"/>
+                            <TextField fx:id="bookBedroomsField" text="0"/>
+                            <Label text="Budget for the whole stay (EUR)"/>
+                            <TextField fx:id="bookBudgetField"/>
+                            <Button text="Make booking" onAction="#onMakeBooking"/>
+                            <Label fx:id="bookStatusLabel"/>
+
+                            <Separator/>
+
+                            <Label text="CANCEL A BOOKING" style="-fx-font-weight: bold;"/>
+                            <Label text="Pending bookings for the guest chosen above"/>
+                            <ComboBox fx:id="cancelBox" prefWidth="500"/>
+                            <Button text="Cancel selected booking" onAction="#onCancelBooking"/>
+                            <Label fx:id="cancelStatusLabel"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </content>
+        </Tab>
+        <Tab text="Reports" onSelectionChanged="#onReportsTabSelected">
+            <content>
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    <Label text="Pending bookings" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="reportCampsiteBox" prefWidth="300"/>
+                    <Button text="Show pending for selected campsite" onAction="#onShowCampsiteReport"/>
+                    <Button text="Show pending for whole system" onAction="#onShowSystemReport"/>
+                    <Label text="Guest record" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="reportGuestIdField" promptText="Guest id"/>
+                    <Button text="Show guest record" onAction="#onShowGuestRecord"/>
+                    <TextArea fx:id="reportArea" editable="false" prefHeight="400" style="-fx-font-family: monospace;"/>
+                </VBox>
+            </content>
+        </Tab>
+        <Tab text="Smart find">
+            <content>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="8">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            <Label text="Earliest check-in"/>
+                            <DatePicker fx:id="smartStartPicker"/>
+                            <Label text="Check-out"/>
+                            <DatePicker fx:id="smartEndPicker"/>
+                            <Label text="Flexibility: how many days later the stay can be shifted"/>
+                            <TextField fx:id="smartFlexField" text="0"/>
+                            <Label text="Minimum stars"/>
+                            <ComboBox fx:id="smartStarsBox"/>
+                            <Label text="Plot type"/>
+                            <ComboBox fx:id="smartTypeBox" prefWidth="300"/>
+                            <Label text="Number of guests"/>
+                            <TextField fx:id="smartGuestsField"/>
+                            <CheckBox fx:id="smartPowerCheck" text="Needs power"/>
+                            <Label text="Minimum size (square metres)"/>
+                            <TextField fx:id="smartSizeField" text="0"/>
+                            <Label text="Minimum bedrooms (static only)"/>
+                            <TextField fx:id="smartBedroomsField" text="0"/>
+                            <Label text="Budget for the whole stay (EUR)"/>
+                            <TextField fx:id="smartBudgetField"/>
+                            <Button text="Find" onAction="#onSmartFind"/>
+                            <Label fx:id="smartResultLabel" wrapText="true"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </content>
+        </Tab>
+        <Tab text="Reset">
+            <content>
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    <Label text="Clear all data" style="-fx-font-weight: bold;"/>
+                    <Label text="This removes every campsite, area, plot, guest and booking. It cannot be undone."/>
+                    <Button text="Reset system" onAction="#onReset"/>
+                    <Label fx:id="resetStatusLabel"/>
                 </VBox>
             </content>
         </Tab>

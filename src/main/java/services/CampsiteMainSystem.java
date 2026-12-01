@@ -387,6 +387,36 @@ public class CampsiteMainSystem {
         nextGuestId = 1;
     }
 
+    public void loadData(){
+        reset();
+
+        Campsite campRyan = addCampsite("Camp Ryan", "Waterford", 5, "0831234567");
+        campRyan.addFacility("Swimming Pool");
+        campRyan.addFacility("Tuck Shop");
+        addArea(campRyan, "1", "Mountain View Area");
+        addArea(campRyan, "2", "Scenic View Area");
+        CampingArea mountain = campRyan.findArea("1");
+        CampingArea scenic = campRyan.findArea("2");
+
+        Plot a1 = new Plot("a1", PlotType.BUNGALOW, false, 40, 2, 4, 90.0, "http://example.com/a1.jpg");
+        a1.addFacility("Air conditioning");
+        addPlot(mountain, a1);
+        addPlot(mountain, new Plot("a2", PlotType.BUNGALOW, false, 45, 3, 6, 110.0, "http://example.com/a2.jpg"));
+        addPlot(scenic, new Plot("b1", PlotType.STATIC_MOBILE_HOME, false, 35, 2, 4, 70.0, "http://example.com/b1.jpg"));
+        addPlot(scenic, new Plot("b2", PlotType.EMPTY_PITCH, true, 60, 0, 0, 25.0, "http://example.com/b1.jpg"));
+
+        Guest ryan = addGuest("Ryan Mulcahy", LocalDate.of(2006, 6, 10), "Waterford", "087 111 2222", "ryan@example.com", "None");
+        Guest joe = addGuest("Joe Soap", LocalDate.of(2000, 1, 1), "Arrakis", "083 333 4444", "joe@example.com", "Vegetariam");
+
+        LocalDate start = LocalDate.now().plusDays(30);
+        BookingPreferences bungalowPrefs = new BookingPreferences(PlotType.BUNGALOW, 3, false, 30, 2, 600);
+        BookingPreferences pitchPrefs = new BookingPreferences(PlotType.EMPTY_PITCH, 2, true, 30, 0, 200);
+
+        addBooking(ryan, mountain, start, start.plusDays(4), bungalowPrefs);
+        addBooking(joe, scenic, start.plusDays(2), start.plusDays(6), pitchPrefs);
+
+    }
+
 
     //getters
     public LinkedList<Campsite> getCampsites() { return campsites; }

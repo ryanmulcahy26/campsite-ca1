@@ -58,4 +58,9 @@ public class Booking {
         this.identifier = id;
     }
 
+    @Override
+    public String toString(){
+        return identifier + " | Plot " + plot.getPlotIdentifier() + " | " + startDate + " to " + endDate;
+    }
+
 }

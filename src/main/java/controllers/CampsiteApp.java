@@ -13,6 +13,7 @@ public class CampsiteApp extends Application{
 
     @Override
     public void start(Stage stage) throws Exception{
+        system.loadData();
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/main.fxml"));
         Parent root = loader.load();
 
